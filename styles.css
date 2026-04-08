@@ -1,8 +1,273 @@
-/*
+/* 表格着色插件样式 */
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+/* ========== 规则容器（设置页） ========== */
+.tc-rule-container {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	padding: 16px;
+	margin-bottom: 16px;
+	background-color: var(--background-secondary);
+}
 
-If your plugin does not need CSS, delete this file.
+.tc-rule-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 12px;
+}
 
-*/
+.tc-rule-title {
+	font-weight: 600;
+	font-size: 1.1em;
+}
+
+.tc-inline-setting {
+	display: inline-flex;
+}
+
+.tc-inline-setting .setting-item-info {
+	display: none;
+}
+
+.tc-inline-setting .setting-item-control {
+	padding: 0;
+}
+
+.tc-rule-divider {
+	margin: 16px 0 0 0;
+	border: none;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ========== 表格单元格 ========== */
+table td,
+table th {
+	transition: background-color 0.2s ease;
+}
+
+table td[data-tc-color]:hover,
+table th[data-tc-color]:hover {
+	filter: brightness(0.95);
+}
+
+.theme-dark table td[data-tc-color]:hover,
+.theme-dark table th[data-tc-color]:hover {
+	filter: brightness(1.1);
+}
+
+/* ========== 右键菜单颜色预览 ========== */
+.tc-color-preview {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border-radius: 3px;
+	margin-right: 8px;
+	border: 1px solid var(--background-modifier-border);
+	vertical-align: middle;
+}
+
+/* ========== 颜色选择器 Modal ========== */
+.tc-recent-colors {
+	margin: 16px 0;
+	padding: 12px;
+	background-color: var(--background-secondary);
+	border-radius: 6px;
+}
+
+.tc-recent-label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 500;
+	color: var(--text-muted);
+}
+
+.tc-recent-row {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.tc-recent-color-btn {
+	width: 32px;
+	height: 32px;
+	border: 2px solid var(--background-modifier-border);
+	border-radius: 4px;
+	cursor: pointer;
+	transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+.tc-recent-color-btn:hover {
+	transform: scale(1.1);
+	border-color: var(--interactive-accent);
+}
+
+.tc-modal-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ========== 侧边栏 ========== */
+.tc-sidebar-heading {
+	margin-top: 20px;
+	margin-bottom: 10px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	font-size: 0.9em;
+	font-weight: 600;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.tc-column-selector {
+	margin: 12px 0;
+	padding: 12px;
+	background-color: var(--background-secondary);
+	border-radius: 6px;
+}
+
+.tc-column-label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 500;
+}
+
+.tc-checkbox-container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.tc-checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 8px;
+	background-color: var(--background-primary);
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 0.9em;
+}
+
+.tc-checkbox-label:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.tc-checkbox {
+	margin: 0;
+}
+
+.tc-sidebar-actions {
+	display: flex;
+	gap: 8px;
+}
+
+.tc-sidebar-actions button {
+	flex: 1;
+}
+
+/* ========== 侧边栏规则列表 ========== */
+.tc-rules-container {
+	max-height: 400px;
+	overflow-y: auto;
+}
+
+.tc-empty-state {
+	padding: 20px;
+	text-align: center;
+	color: var(--text-muted);
+	font-style: italic;
+}
+
+.tc-rule-item {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	padding: 12px;
+	margin-bottom: 10px;
+	background-color: var(--background-secondary);
+}
+
+.tc-rule-item-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+.tc-rule-item-name {
+	font-weight: 500;
+	font-size: 0.95em;
+}
+
+.tc-rule-item-controls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tc-rule-item-details {
+	padding-top: 10px;
+	border-top: 1px solid var(--background-modifier-border-hover);
+}
+
+.tc-compact-setting {
+	padding: 6px 0;
+}
+
+.tc-compact-setting .setting-item-info {
+	flex: 0 0 auto;
+	margin-right: 8px;
+}
+
+.tc-compact-setting .setting-item-name {
+	font-size: 0.85em;
+}
+
+.tc-compact-setting .setting-item-control {
+	flex: 1;
+}
+
+.tc-btn-icon {
+	padding: 4px 6px;
+	min-width: auto;
+}
+
+/* ========== 颜色选择器（原生样式覆盖） ========== */
+.tc-color-picker {
+	position: fixed !important;
+	left: -9999px !important;
+	top: 0 !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+/* ========== 表格着色属性 ========== */
+table td[data-tc-color],
+table th[data-tc-color] {
+	background-color: attr(data-tc-color type(<color>), transparent) !important;
+}
+
+/* 表格计数 */
+.tc-table-count {
+	text-align: center;
+	margin-top: 16px;
+	padding-top: 8px;
+	border-top: 1px solid var(--background-modifier-border);
+	font-size: 0.85em;
+}
+
+/* 规则目标信息 */
+.tc-rule-target-info {
+	font-size: 0.8em;
+	margin-bottom: 8px;
+	opacity: 0.8;
+}

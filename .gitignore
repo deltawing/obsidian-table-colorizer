@@ -1,22 +1,20 @@
-# vscode
-.vscode 
-
-# Intellij
+# Editor
+.vscode
 *.iml
 .idea
 
-# npm
+# Dependencies
 node_modules
 
-# Don't include the compiled main.js file in the repo.
-# They should be uploaded to GitHub releases instead.
-main.js
-
-# Exclude sourcemaps
+# Source maps
 *.map
 
-# obsidian
-data.json
+# Obsidian
+.data.json
 
-# Exclude macOS Finder (System Explorer) View States
+# macOS
 .DS_Store
+
+# Build output (uncomment if you want to exclude from repo)
+# main.js
+# styles.css
